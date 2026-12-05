@@ -60,8 +60,18 @@ def markdown_to_html(md_text: str) -> str:
 
     content = "\n".join(html_lines)
 
-    # Headers
-    content = re.sub(r"^# (.*?)$", r"<h1>\1</h1>", content, flags=re.M)
+    # Headers (with GitHub-style slug IDs on h1 for Table of Contents links)
+    def slugify(text: str) -> str:
+        plain = re.sub(r"<[^>]+>", "", text)
+        slug = re.sub(r"[^\w\s-]", "", plain.lower()).strip()
+        return slug.replace(" ", "-")
+
+    content = re.sub(
+        r"^# (.*?)$",
+        lambda m: f'<h1 id="{slugify(m.group(1))}">{m.group(1)}</h1>',
+        content,
+        flags=re.M,
+    )
     content = re.sub(r"^## (.*?)$", r"<h2>\1</h2>", content, flags=re.M)
     content = re.sub(r"^### (.*?)$", r"<h3>\1</h3>", content, flags=re.M)
     content = re.sub(r"^#### (.*?)$", r"<h4>\1</h4>", content, flags=re.M)
@@ -72,10 +82,38 @@ def markdown_to_html(md_text: str) -> str:
     # Horizontal rules
     content = re.sub(r"^---$", r"<hr/>", content, flags=re.M)
 
-    # Formatting
+    # Formatting: protect inline code spans first so '*' inside code isn't italicized
+    inline_codes: list[str] = []
+
+    def store_inline_code(match: re.Match[str]) -> str:
+        idx = len(inline_codes)
+        inline_codes.append(f"<code>{html.escape(match.group(1))}</code>")
+        return f"\x00CODE{idx}\x00"
+
+    content = re.sub(r"`([^`\n]+)`", store_inline_code, content)
     content = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", content)
     content = re.sub(r"\*(.*?)\*", r"<em>\1</em>", content)
-    content = re.sub(r"`(.*?)`", r"<code>\1</code>", content)
+    for idx, code_html in enumerate(inline_codes):
+        content = content.replace(f"\x00CODE{idx}\x00", code_html)
+
+    # Markdown links (http/https, internal anchors, and repo-relative paths)
+    def replace_link(match: re.Match[str]) -> str:
+        label, target = match.group(1), match.group(2)
+        if target.startswith(("http://", "https://")):
+            return f'<a href="{target}" target="_blank">{label}</a>'
+        if target.startswith("#"):
+            return f'<a href="{target}">{label}</a>'
+        if target.startswith("../"):
+            rel_path = target[3:]
+            if rel_path.startswith(("models/", "reports/generated/")):
+                return label
+            return (
+                f'<a href="https://github.com/najahaja/mlops-live/blob/main/{rel_path}" '
+                f'target="_blank">{label}</a>'
+            )
+        return match.group(0)
+
+    content = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", replace_link, content)
 
     # Lists
     content = re.sub(r"^\s*-\s+(.*?)$", r"<li>\1</li>", content, flags=re.M)
@@ -93,7 +131,11 @@ def build_unified_html():
         <div class="doc-header">
             <h1>🚕 ML-Ops-Live — Master Technical Interview Guide</h1>
             <p class="subtitle">Complete Question Bank, Architecture Cheat Sheet & Risk Analysis</p>
-            <p class="meta">Target Roles: AI Engineer | ML Engineer | MLOps Engineer | Backend</p>
+            <p class="meta">
+                Candidate: <a href="https://ahamednajah.netlify.app/" target="_blank">Ahamed Najah</a> |
+                Live Demo: <a href="https://mlops-live.streamlit.app/" target="_blank">mlops-live.streamlit.app</a> |
+                Target Roles: AI Engineer | ML Engineer | MLOps Engineer | Backend
+            </p>
         </div>
     </div>
 
@@ -116,7 +158,7 @@ def build_unified_html():
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>ML-Ops-Live — Technical Interview Preparation Guide</title>
+    <title>ML-Ops-Live - Technical Interview Preparation Guide</title>
     <style>
         @page {{
             size: A4;
@@ -151,6 +193,13 @@ def build_unified_html():
         .meta {{
             font-size: 0.9rem;
             color: #656d76;
+        }}
+        a {{
+            color: #0969da;
+            text-decoration: none;
+        }}
+        a:hover {{
+            text-decoration: underline;
         }}
         h1, h2, h3, h4 {{
             color: #1f2328;

@@ -38,6 +38,13 @@
             font-size: 0.9rem;
             color: #656d76;
         }
+        a {
+            color: #0969da;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
         h1, h2, h3, h4 {
             color: #1f2328;
             font-weight: 600;
@@ -135,12 +142,16 @@
         <div class="doc-header">
             <h1>🚕 ML-Ops-Live — Master Technical Interview Guide</h1>
             <p class="subtitle">Complete Question Bank, Architecture Cheat Sheet & Risk Analysis</p>
-            <p class="meta">Candidate: <a href="https://ahamednajah.netlify.app/" target="_blank">Ahamed Najah</a> | Target Roles: AI Engineer | ML Engineer | MLOps Engineer | Backend</p>
+            <p class="meta">
+                Candidate: <a href="https://ahamednajah.netlify.app/" target="_blank">Ahamed Najah</a> |
+                Live Demo: <a href="https://mlops-live.streamlit.app/" target="_blank">mlops-live.streamlit.app</a> |
+                Target Roles: AI Engineer | ML Engineer | MLOps Engineer | Backend
+            </p>
         </div>
     </div>
 
     <div class="section-container">
-        <h1>ML-Ops-Live — Interview Quick Reference & Cheat Sheet</h1>
+        <h1 id="ml-ops-live--interview-quick-reference--cheat-sheet">ML-Ops-Live — Interview Quick Reference & Cheat Sheet</h1>
 
 <blockquote><strong>Project Name:</strong> ML-Ops-Live — NYC Taxi Trip-Duration Prediction & MLOps Platform  </blockquote>
 <blockquote><strong>Target Roles:</strong> AI Engineer, Machine Learning Engineer, MLOps Engineer, Applied AI Engineer, Backend Engineer, Software Engineer  </blockquote>
@@ -160,11 +171,11 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <tr><td><strong>Total Cleaned Records</strong></td><td><strong>102,189 trips</strong> (Jan 2024: 52,529 + Feb 2024: 49,660)</td><td><code>clean.py</code>, <code>feb_2024_out_of_time_evaluation.json</code></td></tr>
 <tr><td><strong>Jan 2024 Raw $\rightarrow$ Cleaned</strong></td><td>56,551 $\rightarrow$ <strong>52,529 rows</strong> (92.89% retention)</td><td><code>prepare_data.py</code>, <code>README.md</code></td></tr>
 <tr><td><strong>Feb 2024 Raw $\rightarrow$ Cleaned</strong></td><td>53,577 $\rightarrow$ <strong>49,660 rows</strong> (92.69% retention)</td><td><code>feb_2024_out_of_time_evaluation.json</code></td></tr>
-<tr><td><strong>Cleaning Filters</strong></td><td><code>1.0 <= duration_minutes <= 60.0</code>, <code>0.01 <= trip_distance <= 100.0</code>, <code>PULocationID > 0</code>, <code>DOLocationID > 0</code></td><td><code>src/mlops_live/data/clean.py</code></td></tr>
+<tr><td><strong>Cleaning Filters</strong></td><td><code>1.0 &lt;= duration_minutes &lt;= 60.0</code>, <code>0.01 &lt;= trip_distance &lt;= 100.0</code>, <code>PULocationID &gt; 0</code>, <code>DOLocationID &gt; 0</code></td><td><code>src/mlops_live/data/clean.py</code></td></tr>
 <tr><td><strong>Train Split (70%)</strong></td><td><strong>36,770 rows</strong> (<code>2023-12-31 14:38:47</code> to <code>2024-01-23 07:46:22</code>)</td><td><code>data/processed/train.parquet</code></td></tr>
 <tr><td><strong>Validation Split (15%)</strong></td><td><strong>7,879 rows</strong> (<code>2024-01-23 07:46:37</code> to <code>2024-01-27 13:37:47</code>)</td><td><code>data/processed/val.parquet</code></td></tr>
 <tr><td><strong>Holdout Test Split (15%)</strong></td><td><strong>7,880 rows</strong> (<code>2024-01-27 13:40:09</code> to <code>2024-01-31 23:57:29</code>)</td><td><code>data/processed/test.parquet</code></td></tr>
-<tr><td><strong>Chronological Split Method</strong></td><td>Stable mergesort (<code>df.sort_values(by="lpep_pickup_datetime", kind="mergesort")</code>)</td><td><code>src/mlops_live/data/split.py</code></td></tr>
+<tr><td><strong>Chronological Split Method</strong></td><td>Stable mergesort (<code>df.sort_values(by=&quot;lpep_pickup_datetime&quot;, kind=&quot;mergesort&quot;)</code>)</td><td><code>src/mlops_live/data/split.py</code></td></tr>
 <tr><td><strong>Feature Contract (6)</strong></td><td><code>PULocationID</code>, <code>DOLocationID</code>, <code>trip_distance</code>, <code>passenger_count</code>, <code>pickup_hour</code>, <code>pickup_day_of_week</code></td><td><code>FEATURE_COLUMNS</code> in <code>clean.py</code></td></tr>
 <tr><td><strong>Target Variable</strong></td><td><code>duration_minutes</code> = <code>(dropoff_dt - pickup_dt).dt.total_seconds() / 60.0</code></td><td><code>compute_trip_duration()</code> in <code>clean.py</code></td></tr>
 </tbody>
@@ -197,7 +208,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <tr><td><strong>Throughput</strong></td><td><strong>24.72 requests/second</strong></td><td><code>http_load_test_report.json</code></td></tr>
 <tr><td><strong>Server Inference Latency</strong></td><td>P50: <strong>112.67 ms</strong> \</td><td>P95: <strong>255.01 ms</strong> \</td><td>P99: <strong>262.29 ms</strong></td><td><code>http_load_test_report.json</code></td></tr>
 <tr><td><strong>Client HTTP Round-Trip</strong></td><td>P50: <strong>145.99 ms</strong> \</td><td>P95: <strong>292.38 ms</strong> \</td><td>P99: <strong>323.96 ms</strong></td><td><code>http_load_test_report.json</code></td></tr>
-<tr><td><strong>SLA Gate (<code>P95 <= 500ms</code>)</strong></td><td><strong>PASSED (<code>true</code>)</strong></td><td><code>http_load_test_report.json</code></td></tr>
+<tr><td><strong>SLA Gate (<code>P95 &lt;= 500ms</code>)</strong></td><td><strong>PASSED (<code>true</code>)</strong></td><td><code>http_load_test_report.json</code></td></tr>
 </tbody>
 </table></div>
 
@@ -206,7 +217,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <thead><tr><th>Step</th><th>Action & Dataset</th><th>Verified Metric / Outcome</th></tr></thead>
 <tbody>
 <tr><td><strong>Negative Control</strong></td><td>Jan Train (<code>36,770</code>) vs. Jan Val (<code>7,879</code>)</td><td><code>overall_drift_detected = False</code>; <code>pickup_day_of_week</code> flagged as <code>insufficient_data</code> (missing Sun/Mon in 4.2-day slice); <code>--only-if-drifted</code> skips retraining.</td></tr>
-<tr><td><strong>Positive Control</strong></td><td>Short-haul baseline (<code>trip_dist <= 3.0 mi</code>, <code>26,902</code> rows) vs. Shifted Val (<code>trip_dist > 3.5 mi</code>, <code>1,820</code> rows)</td><td><code>overall_drift_detected = True</code>; <code>trip_distance</code> PSI = <strong>8.268</strong>, KS = <strong>1.000</strong>; prediction PSI = <strong>6.264</strong>, KS = <strong>0.780</strong>.</td></tr>
+<tr><td><strong>Positive Control</strong></td><td>Short-haul baseline (<code>trip_dist &lt;= 3.0 mi</code>, <code>26,902</code> rows) vs. Shifted Val (<code>trip_dist &gt; 3.5 mi</code>, <code>1,820</code> rows)</td><td><code>overall_drift_detected = True</code>; <code>trip_distance</code> PSI = <strong>8.268</strong>, KS = <strong>1.000</strong>; prediction PSI = <strong>6.264</strong>, KS = <strong>0.780</strong>.</td></tr>
 <tr><td><strong>Retraining Gate</strong></td><td>Retrained <code>hist_gbdt</code> (<code>v4</code>) vs. Incumbent <code>hist_gbdt</code> (<code>v2</code>) on shifted data</td><td>Incumbent MAE: <strong>9.040 min</strong> $\rightarrow$ Challenger MAE: <strong>5.554 min</strong> (<strong>38.56% reduction</strong>); Gate <strong>PASSED</strong>. Staged as <code>@challenger</code> <code>v4</code>.</td></tr>
 <tr><td><strong>Human Governance</strong></td><td>Human promotion $\rightarrow$ verification $\rightarrow$ instant rollback</td><td><code>v4</code> promoted to <code>@champion</code> by actor <code>najahaja</code>; then rolled back to <code>v2</code>. 4 audit events logged in SQLite.</td></tr>
 </tbody>
@@ -216,7 +227,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <li><strong>Automated Test Count:</strong> <strong>79 passing tests</strong> (in ~110 seconds via <code>pytest -q</code>).</li>
 <li><strong>Code Linter / Formatter:</strong> <code>ruff check .</code> (0 errors), <code>ruff format --check .</code> (46 files formatted).</li>
 <li><strong>Environment:</strong> Python 3.11.9 on Windows 11, pinned via <code>requirements.txt</code> / <code>requirements-dev.txt</code> / <code>requirements-lock.txt</code>.</li>
-<li><strong>Streamlit Web UI:</strong> <code>streamlit_app.py</code> (root delegator) & <code>webapp/streamlit_app.py</code> with 5 interactive tabs.</li>
+<li><strong>Streamlit Web UI:</strong> <code>streamlit_app.py</code> (root delegator) & <code>webapp/streamlit_app.py</code> with 5 interactive tabs (<code>System Overview</code>, <code>Interactive Prediction</code>, <code>Model Performance</code>, <code>Drift Monitoring</code>, <code>MLOps Lifecycle</code>) — <strong>Deployed & live</strong> on Streamlit Community Cloud: <a href="https://mlops-live.streamlit.app/" target="_blank">https://mlops-live.streamlit.app/</a></li>
 
 <hr/>
 
@@ -301,8 +312,9 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <div class="table-container"><table>
 <thead><tr><th>Interactive Streamlit UI</th></tr></thead>
 <tbody>
+<tr><td>https://mlops-live.streamlit.app/</td></tr>
 <tr><td>streamlit_app.py &amp; webapp/</td></tr>
-<tr><td>Read-only demo for recruiters/users</td></tr>
+<tr><td>Live read-only demo (bundled model)</td></tr>
 </tbody>
 </table></div>
         +-----------------------------------------+</code></pre>
@@ -335,7 +347,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 
     <div class="page-break"></div>
     <div class="section-container">
-        <h1>ML-Ops-Live — Interview Unknowns, Limitations & Discrepancies</h1>
+        <h1 id="ml-ops-live--interview-unknowns-limitations--discrepancies">ML-Ops-Live — Interview Unknowns, Limitations & Discrepancies</h1>
 
 <blockquote><strong>Purpose:</strong> Senior interviewers and technical hiring managers probe beyond the happy path. This document details architectural constraints, trade-offs, historical discrepancies, and points you must be prepared to address honestly during interviews.</blockquote>
 
@@ -352,10 +364,10 @@ Memorize these exact figures before any interview. Every metric below is backed 
 <tr><td><strong>HTTP Load Testing (24.7 req/s, P95 292 ms)</strong></td><td><strong>Yes</strong></td><td>Verified on local Windows machine via loopback TCP in <code>http_load_test_report.json</code>.</td></tr>
 <tr><td><strong>Drift-Triggered Retraining & Governance</strong></td><td><strong>Yes</strong></td><td>Verified in an isolated sandbox in <code>controlled_drift_retraining_report.json</code>.</td></tr>
 <tr><td><strong>Automated Test Suite (79 passed)</strong></td><td><strong>Yes</strong></td><td>Verified on Windows 11 (<code>pytest -q</code> exited code 0).</td></tr>
-<tr><td><strong>Cloud Deployment on Streamlit Community Cloud</strong></td><td><strong>Prepared, Pending Live Deployment</strong></td><td>Code, entrypoints (<code>streamlit_app.py</code>), and dependencies (<code>webapp/requirements.txt</code>) are prepared and pushed to GitHub; live URL activation requires logging into <code>share.streamlit.io</code>.</td></tr>
-<tr><td><strong>Docker / Kubernetes Deployment</strong></td><td><strong>No</strong></td><td><strong>Do not claim containerization.</strong> The project was intentionally developed local-first on Windows without Docker or Kubernetes.</td></tr>
-<tr><td><strong>Production Cloud Database (PostgreSQL)</strong></td><td><strong>No</strong></td><td>Local SQLite (<code>mlflow.db</code>, <code>predictions.db</code>) is used.</td></tr>
-<tr><td><strong>Live Production Traffic / Real Users</strong></td><td><strong>No</strong></td><td>Predictions are generated via test clients and local benchmarks, not public consumer traffic.</td></tr>
+<tr><td><strong>Cloud Deployment on Streamlit Community Cloud</strong></td><td><strong>Yes (Deployed & Live)</strong></td><td>Live at <a href="https://mlops-live.streamlit.app/" target="_blank">https://mlops-live.streamlit.app/</a> via root entrypoint <code>streamlit_app.py</code> and <code>webapp/requirements.txt</code> (Python 3.11). Read-only public UI backed by the bundled champion model; core FastAPI, MLflow (<code>mlflow.db</code>), and SQLite (<code>predictions.db</code>) remain local.</td></tr>
+<tr><td><strong>Docker / Kubernetes Deployment</strong></td><td><strong>No</strong></td><td><strong>Do not claim containerization.</strong> The core FastAPI/MLflow stack was intentionally developed local-first on Windows without Docker or Kubernetes.</td></tr>
+<tr><td><strong>Production Cloud Database (PostgreSQL)</strong></td><td><strong>No</strong></td><td>Local SQLite (<code>mlflow.db</code>, <code>predictions.db</code>) is used for the core backend and registry; the public Streamlit UI runs read-only without database writes.</td></tr>
+<tr><td><strong>Live Production Traffic / Real Users</strong></td><td><strong>No</strong></td><td>While the Streamlit demo is publicly accessible, FastAPI API predictions are generated via test clients and local benchmarks rather than live production ride-hailing traffic.</td></tr>
 </tbody>
 </table></div>
 
@@ -374,7 +386,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 
 <h3>Discrepancy 2: Negative Drift Control on 4.2-Day Validation Slice</h3>
 <li><strong>What happened:</strong> Initially, comparing Jan Train (23 days) to Jan Val (4.2 days) showed raw PSI of <code>2.03</code> on <code>pickup_day_of_week</code>. This looked like severe drift, but was actually an artifact of an incomplete calendar window (the validation slice spanned Tuesday–Saturday and had zero Sunday/Monday trips).</li>
-<li><strong>How it was fixed:</strong> In <code>src/mlops_live/monitoring/drift.py</code>, <code>check_weekday_coverage()</code> was implemented. It checks if $\ge 7$ elapsed days are present and all weekdays have $\ge 5$ observations. If not, it sets <code>evaluation_status = "insufficient_data"</code> and prevents false retraining.</li>
+<li><strong>How it was fixed:</strong> In <code>src/mlops_live/monitoring/drift.py</code>, <code>check_weekday_coverage()</code> was implemented. It checks if $\ge 7$ elapsed days are present and all weekdays have $\ge 5$ observations. If not, it sets <code>evaluation_status = &quot;insufficient_data&quot;</code> and prevents false retraining.</li>
 <li><strong>Interview Response:</strong> <em>"This was a critical real-world bug we discovered. Short time windows produce artificial categorical drift. Implementing calendar-coverage validation prevented our automated pipeline from triggering false retraining."</em></li>
 
 <h3>Discrepancy 3: Controlled Drift Experiment vs. Live Traffic Drift</h3>
@@ -419,33 +431,33 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 
     <div class="page-break"></div>
     <div class="section-container">
-        <h1>ML-Ops-Live — Comprehensive Technical Interview Question Bank</h1>
+        <h1 id="ml-ops-live--comprehensive-technical-interview-question-bank">ML-Ops-Live — Comprehensive Technical Interview Question Bank</h1>
 
 <blockquote><strong>Project:</strong> ML-Ops-Live — NYC Taxi Trip-Duration Prediction & MLOps Platform  </blockquote>
-<blockquote><strong>Author & Candidate:</strong> Fresh Computer Engineering Graduate / Junior AI & MLOps Engineer  </blockquote>
+<blockquote><strong>Author & Candidate:</strong> Ahamed Najah (<a href="https://ahamednajah.netlify.app/" target="_blank">Portfolio</a>)  </blockquote>
 <blockquote><strong>Target Markets:</strong> Sri Lanka, UAE & Saudi Arabia Technology Ecosystems  </blockquote>
-<blockquote><strong>Repository:</strong> <code>https://github.com/najahaja/mlops-live</code></blockquote>
+<blockquote><strong>Repository:</strong> <code>https://github.com/najahaja/mlops-live</code> | <strong>Live Demo:</strong> <a href="https://mlops-live.streamlit.app/" target="_blank">https://mlops-live.streamlit.app/</a></blockquote>
 
 <hr/>
 
 <h2>Table of Contents</h2>
-1. [Section A — Project Overview & Architecture](#section-a--project-overview--architecture)
-2. [Section B — Dataset & Data Engineering](#section-b--dataset--data-engineering)
-3. [Section C — Machine Learning & Model Selection](#section-c--machine-learning--model-selection)
-4. [Section D — MLflow & Experiment Tracking](#section-d--mlflow--experiment-tracking)
-5. [Section E — FastAPI, Inference & Backend Engineering](#section-e--fastapi-inference--backend-engineering)
-6. [Section F — Databases, Feedback & Monitoring](#section-f--databases-feedback--monitoring)
-7. [Section G — Automated Retraining & Model Governance](#section-g--automated-retraining--model-governance)
-8. [Section H — Testing, CI & Code Quality](#section-h--testing-ci--code-quality)
-9. [Section I — Streamlit Interface & Deployment](#section-i--streamlit-interface--deployment)
-10. [Section J — Security, Reliability & Production Readiness](#section-j--security-reliability--production-readiness)
-11. [Section K — Difficult Interviewer Challenges](#section-k--difficult-interviewer-challenges)
-12. [Section L — Live Coding & Debugging Scenarios](#section-l--live-coding--debugging-scenarios)
-13. [Section M — System Design & Future Production Evolution](#section-m--system-design--future-production-evolution)
+1. <a href="#section-a--project-overview--architecture">Section A — Project Overview & Architecture</a>
+2. <a href="#section-b--dataset--data-engineering">Section B — Dataset & Data Engineering</a>
+3. <a href="#section-c--machine-learning--model-selection">Section C — Machine Learning & Model Selection</a>
+4. <a href="#section-d--mlflow--experiment-tracking">Section D — MLflow & Experiment Tracking</a>
+5. <a href="#section-e--fastapi-inference--backend-engineering">Section E — FastAPI, Inference & Backend Engineering</a>
+6. <a href="#section-f--databases-feedback--monitoring">Section F — Databases, Feedback & Monitoring</a>
+7. <a href="#section-g--automated-retraining--model-governance">Section G — Automated Retraining & Model Governance</a>
+8. <a href="#section-h--testing-ci--code-quality">Section H — Testing, CI & Code Quality</a>
+9. <a href="#section-i--streamlit-interface--deployment">Section I — Streamlit Interface & Deployment</a>
+10. <a href="#section-j--security-reliability--production-readiness">Section J — Security, Reliability & Production Readiness</a>
+11. <a href="#section-k--difficult-interviewer-challenges">Section K — Difficult Interviewer Challenges</a>
+12. <a href="#section-l--live-coding--debugging-scenarios">Section L — Live Coding & Debugging Scenarios</a>
+13. <a href="#section-m--system-design--future-production-evolution">Section M — System Design & Future Production Evolution</a>
 
 <hr/>
 
-<h1>Section A — Project Overview & Architecture</h1>
+<h1 id="section-a--project-overview--architecture">Section A — Project Overview & Architecture</h1>
 
 <h3>Q1: Can you give me an elevator pitch of this project in 30 seconds?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
@@ -453,7 +465,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>"ML-Ops-Live is an end-to-end, local-first MLOps platform built around real NYC Green Taxi records to predict trip duration at ride-request time. Instead of stopping at a trained model in a notebook, I built the entire production lifecycle: an MLflow experiment and registry store, FastAPI inference with SQLite logging, PSI and Kolmogorov–Smirnov drift detection, automated retraining with champion/challenger evaluation gates, human approval, and instant rollback. The production champion cuts holdout MAE by 14.1% over a linear baseline and generalizes to an unseen month of data with an $R^2$ of 0.755."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Recruiters look for immediate clarity on three things: the domain problem (trip duration), the tech stack (scikit-learn, MLflow, FastAPI, SQLite, Streamlit), and the production differentiator (not just a model, but a complete governance and monitoring loop).
-<li><strong>Project Evidence:</strong> [<code>README.md</code>](file:///d:/Projects/mlops-live/README.md), [<code>pyproject.toml</code>](file:///d:/Projects/mlops-live/pyproject.toml).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/README.md" target="_blank"><code>README.md</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/pyproject.toml" target="_blank"><code>pyproject.toml</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why did you build an MLOps platform rather than training a more complex deep learning model?"</em></li>
 
 <hr/>
@@ -467,7 +479,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>To protect against distribution shift, I built a drift monitoring pipeline using Population Stability Index and two-sample Kolmogorov–Smirnov tests, reinforced by a 7-day calendar coverage safeguard. When drift occurs, an automated retraining CLI stages the new candidate as a challenger, evaluates it against the incumbent champion on an MAE/RMSE gate, and enforces human approval before atomic <code>.tmp</code>/<code>.bak</code> artifact promotion. The entire system is validated by 79 automated tests in CI."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Highlights the end-to-end workflow: Ingestion $\rightarrow$ Chronological Split $\rightarrow$ Model Registry $\rightarrow$ Inference & Delayed Logging $\rightarrow$ Statistical Monitoring $\rightarrow$ Gated Retraining $\rightarrow$ Governance Audit.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/lifecycle/workflow.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py), [<code>src/mlops_live/serving/app.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py" target="_blank"><code>src/mlops_live/lifecycle/workflow.py</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py" target="_blank"><code>src/mlops_live/serving/app.py</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How does your system prevent a newly retrained model from degrading production performance?"</em></li>
 
 <hr/>
@@ -479,7 +491,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>More importantly, traffic patterns drift due to seasonal shifts, weather, or road construction. A static model inevitably degrades. ML-Ops-Live provides the monitoring and governance architecture to continuously verify prediction accuracy, detect distribution shifts, and safely update the serving model without downtime or regressions."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Emphasizes business ROI: ETA accuracy directly drives Customer Lifetime Value (LTV), lower cancellation rates, and driver earnings predictability.
-<li><strong>Project Evidence:</strong> Problem description in [<code>README.md</code>](file:///d:/Projects/mlops-live/README.md#L1-L8).</li>
+<li><strong>Project Evidence:</strong> Problem description in <a href="https://github.com/najahaja/mlops-live/blob/main/README.md#L1-L8" target="_blank"><code>README.md</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why predict trip duration rather than total fare amount?"</em></li>
 
 <hr/>
@@ -494,7 +506,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   4. <em>Monitoring & Governance Layer: A drift engine evaluating PSI and KS statistics with a 7-day calendar check. When drift exceeds threshold, retraining triggers in <code>scripts/retrain_and_evaluate.py</code>, staging the retrained model as <code>@challenger</code>. Finally, <code>scripts/manage_model.py</code> evaluates the gate, accepts human approval, and updates MLflow aliases and local artifacts transactionally."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Explain the two fallback mechanisms: if <code>mlflow.db</code> is missing, FastAPI loads <code>models/model.joblib</code>; if an approved model regresses in production, <code>--rollback-previous</code> restores <code>@champion</code> in MLflow and reverts <code>.bak</code> model files atomically.
-<li><strong>Project Evidence:</strong> Mermaid diagram in [<code>README.md</code>](file:///d:/Projects/mlops-live/README.md#L12-L41).</li>
+<li><strong>Project Evidence:</strong> Mermaid diagram in <a href="https://github.com/najahaja/mlops-live/blob/main/README.md#L12-L41" target="_blank"><code>README.md</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happens if the server crashes right in the middle of a model promotion?"</em></li>
 
 <hr/>
@@ -512,7 +524,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Each module has a corresponding CLI script in <code>scripts/</code> (e.g., <code>train.py</code>, <code>check_drift.py</code>, <code>manage_model.py</code>)."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Separation of concerns ensures that the monitoring engine doesn't import FastAPI, and the data cleaning logic doesn't depend on MLflow. This enables testing each module in isolation.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/</code>](file:///d:/Projects/mlops-live/src/mlops_live/), [<code>scripts/</code>](file:///d:/Projects/mlops-live/scripts/).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/tree/main/src/mlops_live/" target="_blank"><code>src/mlops_live/</code></a>, <a href="https://github.com/najahaja/mlops-live/tree/main/scripts/" target="_blank"><code>scripts/</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How do you test these modules without spinning up a live network or MLflow server?"</em></li>
 
 <hr/>
@@ -530,7 +542,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   6. <em>The real-HTTP concurrent load-testing harness managing child Uvicorn processes with isolated temporary databases."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Shows that you didn't just call <code>pipeline.fit()</code>; you architected the automated workflows, data validation boundaries, and audit controls that turn isolated scripts into an operational platform.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py), [<code>src/mlops_live/lifecycle/workflow.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py), [<code>scripts/load_test.py</code>](file:///d:/Projects/mlops-live/scripts/load_test.py).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py" target="_blank"><code>src/mlops_live/monitoring/drift.py</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py" target="_blank"><code>src/mlops_live/lifecycle/workflow.py</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/scripts/load_test.py" target="_blank"><code>scripts/load_test.py</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why write custom PSI calculations instead of using Evidently AI or Great Expectations?"</em></li>
 
 <hr/>
@@ -543,10 +555,10 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   2. <em>Local Artifacts: MLflow tracking and models reside on local disk rather than distributed cloud object storage (S3/GCS).</em>  
   3. <em>Univariate Drift: The monitoring monitors marginal distributions $P(X_i)$ and predictions $P(\hat{Y})$, but does not model multivariate joint feature interactions.</em>  
   4. <em>Synchronous Prediction Logging: Prediction logging runs synchronously in the request handler, adding disk I/O to API response latency.</em>  
-  5. <em>Local Deployment: The core stack is verified on a single Windows 11 host rather than a containerized Kubernetes cluster."</em>
+  5. <em>Local Core Stack Deployment: While the read-only Streamlit UI is deployed live on Streamlit Community Cloud (<a href="https://mlops-live.streamlit.app/" target="_blank">https://mlops-live.streamlit.app/</a>), the core FastAPI serving service, MLflow registry, and SQLite operational store run locally on a single Windows 11 host rather than a containerized Kubernetes cluster."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Demonstrates high technical maturity. Senior engineers know that every design is a series of trade-offs, and admitting limitations shows you understand production scaling bottlenecks.
-<li><strong>Project Evidence:</strong> Documented in [<code>interview_prep/ML_Ops_Live_Interview_Unknowns.md</code>](file:///d:/Projects/mlops-live/interview_prep/ML_Ops_Live_Interview_Unknowns.md).</li>
+<li><strong>Project Evidence:</strong> Documented in <a href="https://github.com/najahaja/mlops-live/blob/main/interview_prep/ML_Ops_Live_Interview_Unknowns.md" target="_blank"><code>interview_prep/ML_Ops_Live_Interview_Unknowns.md</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"If you had a cloud budget and another month, what would you refactor first?"</em></li>
 
 <hr/>
@@ -565,7 +577,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 
 <hr/>
 
-<h1>Section B — Dataset & Data Engineering</h1>
+<h1 id="section-b--dataset--data-engineering">Section B — Dataset & Data Engineering</h1>
 
 <h3>Q9: Why is the NYC TLC Green Taxi dataset well-suited for trip-duration prediction?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
@@ -573,7 +585,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>"The NYC Taxi and Limousine Commission dataset is an industry benchmark for tabular spatio-temporal data. It reflects real urban dynamics: spatial pickup/drop-off relationships across 260+ taxi zones, variable traffic congestion throughout the day, and weather/day-of-week seasonality. Green Taxis primarily serve outer boroughs (Brooklyn, Queens, Bronx, Upper Manhattan), providing a realistic spread of short local trips and longer cross-borough trips, ideal for testing regression models."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Unlike synthetic benchmark datasets (like California Housing or Boston Housing), TLC data contains genuine data quality challenges: missing passenger counts, trip duration outliers (trips over 24 hours), negative distances, and temporal non-stationarity.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/data/ingest.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/data/ingest.py).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/data/ingest.py" target="_blank"><code>src/mlops_live/data/ingest.py</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What data cleaning steps were necessary before you could train any model?"</em></li>
 
 <hr/>
@@ -582,14 +594,14 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><strong>Difficulty:</strong> Intermediate</li>
 <li><strong>Model Answer:</strong>  </li>
   <em>"In <code>src/mlops_live/data/clean.py</code>, we enforce four strict boundary filters:</em>  
-  1. <em>Trip Duration: Must be between 1.0 and 60.0 minutes (<code>1.0 <= duration <= 60.0</code>). Trips under 1 minute are usually immediate cancellations or GPS errors; trips over 60 minutes are extreme outliers or drivers failing to close trips.</em>  
-  2. <em>Trip Distance: Must be between 0.01 and 100.0 miles (<code>0.01 <= trip_distance <= 100.0</code>). This eliminates stationary meter runs and erroneous cross-state entries.</em>  
-  3. <em>Valid Zone IDs: <code>PULocationID > 0</code> and <code>DOLocationID > 0</code>, removing records with unassigned or corrupted TLC zones.</em>  
+  1. <em>Trip Duration: Must be between 1.0 and 60.0 minutes (<code>1.0 &lt;= duration &lt;= 60.0</code>). Trips under 1 minute are usually immediate cancellations or GPS errors; trips over 60 minutes are extreme outliers or drivers failing to close trips.</em>  
+  2. <em>Trip Distance: Must be between 0.01 and 100.0 miles (<code>0.01 &lt;= trip_distance &lt;= 100.0</code>). This eliminates stationary meter runs and erroneous cross-state entries.</em>  
+  3. <em>Valid Zone IDs: <code>PULocationID &gt; 0</code> and <code>DOLocationID &gt; 0</code>, removing records with unassigned or corrupted TLC zones.</em>  
   4. <em>Passenger Count: Imputed with <code>1.0</code> if null, since single riders are the operational standard.</em>  
   <em>On January 2024 data, this filtered 56,551 raw rows down to 52,529 clean rows (retaining 92.89%). On February 2024, it filtered 53,577 down to 49,660 clean rows (92.69% retention)."</em>
 <li><strong>Technical Depth:</strong>  </li>
-  <code>clean_and_prepare_data()</code> computes <code>duration_minutes = (dropoff_datetime - pickup_datetime) / 60.0</code>. Valid rows are filtered using a boolean mask (<code>valid_mask = (duration >= min_duration) & ...</code>).
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/data/clean.py#L76-L129</code>](file:///d:/Projects/mlops-live/src/mlops_live/data/clean.py#L76-L129).</li>
+  <code>clean_and_prepare_data()</code> computes <code>duration_minutes = (dropoff_datetime - pickup_datetime) / 60.0</code>. Valid rows are filtered using a boolean mask (<code>valid_mask = (duration &gt;= min_duration) &amp; ...</code>).
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/data/clean.py#L76-L129" target="_blank"><code>src/mlops_live/data/clean.py#L76-L129</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why did you filter out trips over 60 minutes instead of using a log transformation to retain them?"</em></li>
 
 <hr/>
@@ -606,7 +618,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>All dropoff timestamps, fare breakdowns, and post-trip meter variables are discarded before training."</em>
 <li><strong>Technical Depth:</strong>  </li>
   <code>extract_features()</code> in <code>clean.py</code> extracts only these 6 columns. Furthermore, categorical encoding on <code>PULocationID</code> and <code>DOLocationID</code> uses <code>TargetEncoder(cv=KFold(5))</code> fitted strictly on the training partition, preventing validation target labels from leaking into feature representations.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/data/clean.py#L12-L20</code>](file:///d:/Projects/mlops-live/src/mlops_live/data/clean.py#L12-L20), [<code>src/mlops_live/models/train.py#L82-L86</code>](file:///d:/Projects/mlops-live/src/mlops_live/models/train.py#L82-L86).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/data/clean.py#L12-L20" target="_blank"><code>src/mlops_live/data/clean.py#L12-L20</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/models/train.py#L82-L86" target="_blank"><code>src/mlops_live/models/train.py#L82-L86</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What would happen if you used <code>StandardScaler</code> fitted on the entire dataset before splitting?"</em></li>
 
 <hr/>
@@ -621,8 +633,8 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><em>Holdout Test (15%): <code>7,880</code> trips (Jan 27 to Jan 31).</em>  </li>
   <em>This mimics real production: training on the past, tuning on the near-present, and testing on the untouched future."</em>
 <li><strong>Technical Depth:</strong>  </li>
-  We verify temporal ordering in <code>time_based_train_val_test_split()</code>: <code>train_max_time <= val_min_time</code> and <code>val_max_time <= test_min_time</code>.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/data/split.py#L42-L85</code>](file:///d:/Projects/mlops-live/src/mlops_live/data/split.py#L42-L85).</li>
+  We verify temporal ordering in <code>time_based_train_val_test_split()</code>: <code>train_max_time &lt;= val_min_time</code> and <code>val_max_time &lt;= test_min_time</code>.
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/data/split.py#L42-L85" target="_blank"><code>src/mlops_live/data/split.py#L42-L85</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why use stable <code>mergesort</code> instead of standard <code>quicksort</code> when sorting timestamps?"</em></li>
 
 <hr/>
@@ -630,28 +642,28 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <h3>Q13: What happens when incoming production data has a schema change or missing column?</h3>
 <li><strong>Difficulty:</strong> Intermediate</li>
 <li><strong>Model Answer:</strong>  </li>
-  <em>"The serving layer enforces strict schema validation via Pydantic v2. In <code>src/mlops_live/serving/schemas.py</code>, <code>TripPredictionRequest</code> defines exact types, constraints, and <code>model_config = ConfigDict(extra='forbid')</code>.</em>  
+  <em>"The serving layer enforces strict schema validation via Pydantic v2. In <code>src/mlops_live/serving/schemas.py</code>, <code>TripPredictionRequest</code> defines exact types, constraints, and <code>model_config = ConfigDict(extra=&#x27;forbid&#x27;)</code>.</em>  
   <em>If a caller sends a request missing a required field (e.g., missing <code>trip_distance</code>), sends an invalid data type (e.g., string for <code>PULocationID</code>), or sends unexpected extra fields, Pydantic immediately rejects the request with an HTTP 422 Unprocessable Entity error and detailed field-level diagnostics, before the data can touch the scikit-learn pipeline."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Constraints include <code>PULocationID: int = Field(..., gt=0)</code>, <code>trip_distance: float = Field(..., ge=0.01, le=100.0)</code>, and <code>pickup_hour: int = Field(..., ge=0, le=23)</code>.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/schemas.py#L8-L25</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/schemas.py#L8-L25).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/schemas.py#L8-L25" target="_blank"><code>src/mlops_live/serving/schemas.py#L8-L25</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you handle backward compatibility if you needed to add a new optional feature, such as weather conditions?"</em></li>
 
 <hr/>
 
-<h1>Section C — Machine Learning & Model Selection</h1>
+<h1 id="section-c--machine-learning--model-selection">Section C — Machine Learning & Model Selection</h1>
 
 <h3>Q14: Why did you start with a baseline model before training Gradient Boosting?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
 <li><strong>Model Answer:</strong>  </li>
   <em>"Starting with simple baselines is fundamental MLOps practice. Without a baseline, you have no reference point to prove that a complex model justifies its latency, CPU overhead, and memory footprint.</em>  
   <em>I built two baselines:</em>  
-  1. <em>A naive heuristic baseline: <code>DummyRegressor(strategy='median')</code>, which achieved a validation MAE of 6.64 minutes and negative $R^2$ (-0.098).</em>  
+  1. <em>A naive heuristic baseline: <code>DummyRegressor(strategy=&#x27;median&#x27;)</code>, which achieved a validation MAE of 6.64 minutes and negative $R^2$ (-0.098).</em>  
   2. <em>A regularized linear baseline: <code>Ridge(alpha=1.0)</code> with OneHotEncoding and StandardScaler, which achieved a validation MAE of 3.42 minutes ($R^2 = 0.689$).</em>  
   <em>Only then did I train <code>HistGradientBoostingRegressor</code>, which dropped validation MAE to 2.92 minutes. This proved quantitatively that the non-linear gradient booster provided a genuine 14.6% improvement over the linear baseline."</em>
 <li><strong>Technical Depth:</strong>  </li>
   In production, a simpler model is preferred if performance is comparable because of lower inference latency and zero GPU requirements. Here, the ~30-second improvement per trip justified the non-linear pipeline.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/models/train.py#L49-L93</code>](file:///d:/Projects/mlops-live/src/mlops_live/models/train.py#L49-L93), [<code>models/metrics.json</code>](file:///d:/Projects/mlops-live/models/metrics.json).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/models/train.py#L49-L93" target="_blank"><code>src/mlops_live/models/train.py#L49-L93</code></a>, <code>models/metrics.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why did you use Ridge Regression instead of Ordinary Least Squares (LinearRegression)?"</em></li>
 
 <hr/>
@@ -665,7 +677,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>I chose Ridge because one-hot encoding <code>PULocationID</code> and <code>DOLocationID</code> creates over 500 sparse dummy columns. In standard Ordinary Least Squares, collinearity between adjacent zones or low-frequency pickup zones causes high coefficient variance and overfitting. The $L_2$ penalty stabilizes the matrix inversion $(X^T X + \alpha I)^{-1} X^T y$ and prevents explosive weights."</em>
 <li><strong>Technical Depth:</strong>  </li>
   $\alpha = 1.0$ controls the bias-variance trade-off. Features are scaled via <code>StandardScaler(with_mean=False)</code> on sparse matrices to ensure the penalty applies equally across all features regardless of scale.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/models/train.py#L54-L67</code>](file:///d:/Projects/mlops-live/src/mlops_live/models/train.py#L54-L67).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/models/train.py#L54-L67" target="_blank"><code>src/mlops_live/models/train.py#L54-L67</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What would happen if you didn't standardize features before applying Ridge regularization?"</em></li>
 
 <hr/>
@@ -680,7 +692,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   3. <em>Ensemble boosting: 200 sequential decision trees iteratively fit the pseudo-residuals of previous trees."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Hyperparameters configured in <code>train.py</code>: <code>max_iter=200</code>, <code>learning_rate=0.08</code>, <code>max_leaf_nodes=63</code>, <code>random_state=42</code>, wrapped with <code>ColumnTransformer</code> using <code>TargetEncoder(cv=KFold(5))</code> for location IDs. Fit time is under 3 seconds on 36,770 rows.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/models/train.py#L70-L93</code>](file:///d:/Projects/mlops-live/src/mlops_live/models/train.py#L70-L93).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/models/train.py#L70-L93" target="_blank"><code>src/mlops_live/models/train.py#L70-L93</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why use 5-fold cross-validation inside the TargetEncoder?"</em></li>
 
 <hr/>
@@ -695,7 +707,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>I chose MAE as the primary metric because in taxi dispatch, business stakeholders and riders care about the typical expected arrival error in minutes ('on average, our ETA is off by 2.7 minutes'). However, I also track RMSE to ensure the model isn't making catastrophically large errors on outlier trips."</em>
 <li><strong>Technical Depth:</strong>  </li>
   In our holdout evaluation: Candidate MAE is <strong>2.75 min</strong>, while RMSE is <strong>4.35 min</strong>. RMSE is larger because squaring gives higher weight to rare extreme traffic delays. The baseline Ridge model had an RMSE of 4.81 min.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/models/evaluate.py#L12-L37</code>](file:///d:/Projects/mlops-live/src/mlops_live/models/evaluate.py#L12-L37), [<code>reports/generated/holdout_test_metrics.json</code>](file:///d:/Projects/mlops-live/reports/generated/holdout_test_metrics.json).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/models/evaluate.py#L12-L37" target="_blank"><code>src/mlops_live/models/evaluate.py#L12-L37</code></a>, <code>reports/generated/holdout_test_metrics.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"If a model improves MAE by 0.5 minutes but worsens RMSE by 2 minutes, would you promote it?"</em></li>
 
 <hr/>
@@ -709,12 +721,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   3. <em>Out-of-Time Multi-Month Evaluation (<code>green_tripdata_2024-02.parquet</code>, 49,660 cleaned rows): The entire subsequent month of February 2024. This proved genuine temporal stability: the model maintained an MAE of 2.77 min and $R^2 = 0.755$ across 49,660 unseen trips weeks into the future."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Many candidate projects claim generalization based solely on cross-validation. Evaluating on a full subsequent calendar month is a high-bar standard in fintech and mobility forecasting.
-<li><strong>Project Evidence:</strong> [<code>scripts/evaluate_holdout.py</code>](file:///d:/Projects/mlops-live/scripts/evaluate_holdout.py), [<code>reports/generated/feb_2024_out_of_time_evaluation.json</code>](file:///d:/Projects/mlops-live/reports/generated/feb_2024_out_of_time_evaluation.json).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/scripts/evaluate_holdout.py" target="_blank"><code>scripts/evaluate_holdout.py</code></a>, <code>reports/generated/feb_2024_out_of_time_evaluation.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why did the model's MAE only degrade from 2.75 to 2.77 minutes between January and February?"</em></li>
 
 <hr/>
 
-<h1>Section D — MLflow & Experiment Tracking</h1>
+<h1 id="section-d--mlflow--experiment-tracking">Section D — MLflow & Experiment Tracking</h1>
 
 <h3>Q19: Why use MLflow rather than logging metrics to a simple text file or database?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
@@ -725,7 +737,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   3. <em>Model Registry: Provides centralized model governance, version numbering (<code>v1</code>, <code>v2</code>), and alias pointers (<code>@champion</code>, <code>@challenger</code>), decoupling model training from downstream serving."</em>
 <li><strong>Technical Depth:</strong>  </li>
   In <code>src/mlops_live/tracking/mlflow_tracker.py</code>, we use an explicit SQLite tracking URI: <code>sqlite:///mlflow.db</code>. This provides ACID-compliant experiment logging without requiring an external server daemon.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/tracking/mlflow_tracker.py#L38-L96</code>](file:///d:/Projects/mlops-live/src/mlops_live/tracking/mlflow_tracker.py#L38-L96).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/tracking/mlflow_tracker.py#L38-L96" target="_blank"><code>src/mlops_live/tracking/mlflow_tracker.py#L38-L96</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How does MLflow store artifacts compared to run metadata?"</em></li>
 
 <hr/>
@@ -741,7 +753,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Aliases are superior to stages because they support custom naming conventions, allow multiple deployment targets (e.g., <code>@champion-dubai</code>, <code>@champion-riyadh</code>), and can be updated atomically via the MLflow API."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Alias management in <code>mlflow_tracker.py</code> uses <code>MlflowClient.set_registered_model_alias(name, alias, version)</code>. When <code>@challenger</code> is promoted, we read the current <code>@champion</code>, assign it to <code>@previous_champion</code>, and update <code>@champion</code> to the new version.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/tracking/mlflow_tracker.py#L190-L245</code>](file:///d:/Projects/mlops-live/src/mlops_live/tracking/mlflow_tracker.py#L190-L245).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/tracking/mlflow_tracker.py#L190-L245" target="_blank"><code>src/mlops_live/tracking/mlflow_tracker.py#L190-L245</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How does the serving service load the model using the alias?"</em></li>
 
 <hr/>
@@ -754,13 +766,13 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   2. <em>Secondary Tier (Local Production Fallback): If <code>mlflow.db</code> is missing, corrupt, or locked, the function catches the failure and falls back to loading <code>models/model.joblib</code> and metadata from <code>models/metrics.json</code>.</em>  
   <em>This ensures that an operational failure in the tracking system never prevents the inference microservice from booting and serving predictions in production."</em>
 <li><strong>Technical Depth:</strong>  </li>
-  <code>LoadedModelBundle</code> stores <code>model_source="mlflow_registry"</code> or <code>model_source="local_joblib"</code>. This provenance is exposed in the <code>/health</code> and <code>/model-info</code> API responses for complete observability.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/app.py#L58-L137</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py#L58-L137).</li>
+  <code>LoadedModelBundle</code> stores <code>model_source=&quot;mlflow_registry&quot;</code> or <code>model_source=&quot;local_joblib&quot;</code>. This provenance is exposed in the <code>/health</code> and <code>/model-info</code> API responses for complete observability.
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py#L58-L137" target="_blank"><code>src/mlops_live/serving/app.py#L58-L137</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why can copying an <code>mlflow.db</code> file to another computer without its <code>mlruns/</code> directory break model loading?"</em></li>
 
 <hr/>
 
-<h1>Section E — FastAPI, Inference & Backend Engineering</h1>
+<h1 id="section-e--fastapi-inference--backend-engineering">Section E — FastAPI, Inference & Backend Engineering</h1>
 
 <h3>Q22: Why did you choose FastAPI for the inference service over Flask or Django?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
@@ -772,7 +784,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   4. <em>Async & Sync Support: Allows clean concurrency, background tasks, and lifespan context managers for resource pooling."</em>
 <li><strong>Technical Depth:</strong>  </li>
   FastAPI's lifespan protocol (<code>@asynccontextmanager</code>) is used to load the scikit-learn pipeline and initialize the SQLAlchemy database engine once on application startup, rather than per request.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/app.py#L149-L178</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py#L149-L178).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py#L149-L178" target="_blank"><code>src/mlops_live/serving/app.py#L149-L178</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Is your <code>/predict</code> endpoint defined with <code>def</code> or <code>async def</code>, and why?"</em></li>
 
 <hr/>
@@ -785,7 +797,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   FastAPI handles standard <code>def</code> routes by executing them in an internal threadpool (<code>anyio</code> worker threads). This allows multiple concurrent inference requests to run across background threads without blocking the main event loop."*
 <li><strong>Technical Depth:</strong>  </li>
   Had we defined it as <code>async def</code>, five concurrent incoming requests would process sequentially. In the threadpool, they execute concurrently up to the available worker thread limit.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/app.py#L206-L208</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py#L206-L208).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py#L206-L208" target="_blank"><code>src/mlops_live/serving/app.py#L206-L208</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How does this affect SQLite database locking during concurrent requests?"</em></li>
 
 <hr/>
@@ -798,17 +810,17 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   2. <em>Timer Start: High-resolution timer <code>t0 = time.perf_counter()</code> starts.</em>  
   3. <em>DataFrame Construction: Features are structured into a 1-row Pandas DataFrame matching <code>FEATURE_COLUMNS</code>.</em>  
   4. <em>Model Inference: The pre-loaded <code>@champion</code> pipeline executes <code>predict()</code>. The output is capped with <code>max(1.0, raw_pred)</code> to enforce non-zero trip duration.</em>  
-  5. <em>Latency Calculation: <code>latency_ms = (time.perf_counter() - t0) </em> 1000.0</code>.*  
+  5. <em>Latency Calculation: <code>latency_ms = (time.perf_counter() - t0) * 1000.0</code>.</em>  
   6. <em>UUID & Timestamp: Generates a unique <code>request_id = str(uuid.uuid4())</code> and ISO-8601 UTC timestamp.</em>  
   7. <em>Database Logging: <code>log_prediction_record()</code> inserts the inputs, output, model name, version, and latency into the <code>prediction_logs</code> table in <code>predictions.db</code>.</em>  
   8. <em>Response Serialization: Returns a <code>TripPredictionResponse</code> JSON payload with HTTP 200."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Generating a unique <code>request_id</code> is essential for the delayed feedback loop: it serves as the foreign key when <code>POST /feedback</code> is called later.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/app.py#L206-L260</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py#L206-L260).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py#L206-L260" target="_blank"><code>src/mlops_live/serving/app.py#L206-L260</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happens if the model predicts a negative duration or 0.0 minutes?"</em></li>
 
 
-<h1>Section F — Databases, Feedback & Monitoring</h1>
+<h1 id="section-f--databases-feedback--monitoring">Section F — Databases, Feedback & Monitoring</h1>
 
 <h3>Q25: Explain your operational database schema and table design.</h3>
 <li><strong>Difficulty:</strong> Intermediate</li>
@@ -820,7 +832,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   4. <em><code>model_lifecycle_audit</code>: Governance audit trail. Records <code>event_type</code> (<code>retrain_and_stage_challenger</code>, <code>human_approval_promotion</code>, <code>model_rollback</code>), <code>actor</code>, model versions before and after, <code>gate_passed</code>, and <code>notes</code>.</em>"
 <li><strong>Technical Depth:</strong>  </li>
   <code>request_id</code> is an indexed string UUID. In SQLite, separating <code>prediction_logs</code> from <code>prediction_feedback</code> normalizes the schema, allowing predictions to be written instantly without locking the table for later updates.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/database.py#L21-L107</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L21-L107).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L21-L107" target="_blank"><code>src/mlops_live/serving/database.py#L21-L107</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why not join <code>prediction_logs</code> and <code>prediction_feedback</code> into a single table with an optional <code>actual_duration_minutes</code> column?"</em></li>
 
 <hr/>
@@ -830,13 +842,13 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><strong>Model Answer:</strong>  </li>
   <em>"In computer vision or NLP tasks, you rarely get instant ground truth. In taxi dispatch, you predict trip duration at ride-request time ($t_0$), but the actual duration is only known when the passenger is dropped off ($t_1 = t_0 + \text{duration}$). The ground truth is delayed by 10 to 60 minutes!</em>  
   <em>Our system handles this via <code>POST /feedback</code>:</em>  
-  1. <em>When the trip concludes, the dispatch system sends <code>{ 'request_id': '...', 'actual_duration_minutes': 14.5 }</code>.</em>  
+  1. <em>When the trip concludes, the dispatch system sends <code>{ &#x27;request_id&#x27;: &#x27;...&#x27;, &#x27;actual_duration_minutes&#x27;: 14.5 }</code>.</em>  
   2. <em><code>log_prediction_feedback()</code> queries <code>prediction_logs</code> by <code>request_id</code> to retrieve the original prediction.</em>  
   3. <em>It computes <code>error_minutes = predicted - actual</code> and <code>abs_error_minutes = abs(predicted - actual)</code>.</em>  
   4. <em>It stores this in <code>prediction_feedback</code>, enabling real-time computation of realized online MAE and RMSE."</em>
 <li><strong>Technical Depth:</strong>  </li>
-  If the <code>request_id</code> is not found, <code>POST /feedback</code> raises an HTTP 404 error with a clear message: <code>Prediction request_id '...' not found</code>.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/app.py#L262-L280</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/app.py#L262-L280), [<code>src/mlops_live/serving/database.py#L168-L216</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L168-L216).</li>
+  If the <code>request_id</code> is not found, <code>POST /feedback</code> raises an HTTP 404 error with a clear message: <code>Prediction request_id &#x27;...&#x27; not found</code>.
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/app.py#L262-L280" target="_blank"><code>src/mlops_live/serving/app.py#L262-L280</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L168-L216" target="_blank"><code>src/mlops_live/serving/database.py#L168-L216</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happens if a trip is cancelled or the driver never closes the meter?"</em></li>
 
 <hr/>
@@ -853,7 +865,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   In SQL:
   <pre><code class="language-sql">SELECT count(<em>), avg(f.abs_error_minutes), avg(f.error_minutes), avg(f.error_minutes </em> f.error_minutes)
   FROM prediction_logs p JOIN prediction_feedback f ON p.request_id = f.request_id;</code></pre>
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/database.py#L219-L263</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L219-L263).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L219-L263" target="_blank"><code>src/mlops_live/serving/database.py#L219-L263</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you calculate rolling 7-day realized MAE versus lifetime MAE?"</em></li>
 
 <hr/>
@@ -868,7 +880,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Our monitoring checks covariate shift and prediction drift via PSI and KS tests. Concept drift can only be diagnosed once delayed ground truth arrives via <code>POST /feedback</code>."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Covariate shift can be corrected by retraining on recent data $X$. Concept drift often requires engineering new features (e.g., weather signals, live congestion indexes) or updating model capacity.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py" target="_blank"><code>src/mlops_live/monitoring/drift.py</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why can’t PSI alone detect concept drift?"</em></li>
 
 <hr/>
@@ -886,7 +898,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><em>$\text{PSI} \ge 0.25$: Significant shift (triggers automated retraining alert)."</em></li>
 <li><strong>Technical Depth:</strong>  </li>
   Notice that if $P(C_b) > P(R_b)$, both terms $(P(C_b) - P(R_b))$ and $\ln(P(C_b)/P(R_b))$ are positive. If $P(C_b) < P(R_b)$, both terms are negative, so their product is always positive. PSI is symmetric and non-negative.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py#L32-L73</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py#L32-L73).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py#L32-L73" target="_blank"><code>src/mlops_live/monitoring/drift.py#L32-L73</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why is quantile binning preferred over uniform width binning when calculating PSI?"</em></li>
 
 <hr/>
@@ -904,7 +916,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Combining $p$-value with effect size is critical: on large datasets ($n > 10,000$), negligible shifts can have $p < 0.0001$. Requiring $D > 0.10$ prevents false alarms on tiny statistical fluctuations."</em>
 <li><strong>Technical Depth:</strong>  </li>
   For discrete categorical features (like <code>pickup_hour</code>), we evaluate PSI and flag drift if $\text{PSI} \ge 0.25$. For continuous features (like <code>trip_distance</code>), we evaluate both PSI and KS.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py#L165-L225</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py#L165-L225).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py#L165-L225" target="_blank"><code>src/mlops_live/monitoring/drift.py#L165-L225</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why does a large sample size cause the KS p-value to reject the null hypothesis too easily?"</em></li>
 
 <hr/>
@@ -919,15 +931,15 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   1. <em>Elapsed span is $\ge 7$ calendar days ($\ge 6.0$ elapsed 24-hr periods).</em>  
   2. <em>All 7 weekdays ($0..6$) are observed.</em>  
   3. <em>Each weekday has at least $\text{min\_weekday\_count} = 5$ trips (Cochran's minimum categorical support).</em>  
-  <em>If coverage fails, it sets <code>evaluation_status = 'insufficient_data'</code>, <code>psi_severity = 'insufficient_data'</code>, and leaves <code>drift_detected = False</code>."</em>
+  <em>If coverage fails, it sets <code>evaluation_status = &#x27;insufficient_data&#x27;</code>, <code>psi_severity = &#x27;insufficient_data&#x27;</code>, and leaves <code>drift_detected = False</code>."</em>
 <li><strong>Technical Depth:</strong>  </li>
-  When evaluated on full February 2024 data (29 days, all weekdays present), the check passed (<code>evaluation_status = 'evaluated'</code>) and confirmed natural stability (weekday PSI was only <code>0.0151</code>).
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py#L94-L162</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py#L94-L162).</li>
+  When evaluated on full February 2024 data (29 days, all weekdays present), the check passed (<code>evaluation_status = &#x27;evaluated&#x27;</code>) and confirmed natural stability (weekday PSI was only <code>0.0151</code>).
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py#L94-L162" target="_blank"><code>src/mlops_live/monitoring/drift.py#L94-L162</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you handle seasonal holiday drift, such as New Year's Eve or Eid in Dubai?"</em></li>
 
 <hr/>
 
-<h1>Section G — Automated Retraining & Model Governance</h1>
+<h1 id="section-g--automated-retraining--model-governance">Section G — Automated Retraining & Model Governance</h1>
 
 <h3>Q32: How does your automated retraining workflow decide when to retrain?</h3>
 <li><strong>Difficulty:</strong> Intermediate</li>
@@ -939,7 +951,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   3. <em>Drift-Triggered Retraining: If <code>overall_drift_detected == True</code> (e.g., PSI $\ge 0.25$ or KS $D > 0.10$), it trains a new candidate pipeline, stages it in MLflow as <code>@challenger</code>, stages local model files in <code>models/challenger/</code>, and evaluates the quantitative promotion gate."</em>
 <li><strong>Technical Depth:</strong>  </li>
   In our negative control experiment on real January data, <code>--only-if-drifted</code> correctly skipped retraining. In our controlled sandbox shift, it detected drift (trip distance PSI = 8.27) and automatically triggered retraining.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/lifecycle/workflow.py#L76-L166</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py#L76-L166), [<code>scripts/retrain_and_evaluate.py</code>](file:///d:/Projects/mlops-live/scripts/retrain_and_evaluate.py).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py#L76-L166" target="_blank"><code>src/mlops_live/lifecycle/workflow.py#L76-L166</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/scripts/retrain_and_evaluate.py" target="_blank"><code>scripts/retrain_and_evaluate.py</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why not automatically retrain on a fixed weekly cron schedule instead of waiting for drift?"</em></li>
 
 <hr/>
@@ -949,12 +961,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><strong>Model Answer:</strong>  </li>
   <em>"The Champion/Challenger pattern compares the active incumbent model (<code>@champion</code>) against a newly trained candidate (<code>@challenger</code>) on identical unseen evaluation data before any promotion decision.</em>  
   <em>In <code>src/mlops_live/lifecycle/workflow.py</code>, <code>evaluate_champion_vs_challenger()</code> enforces a strict quantitative gate:</em>  
-<li><em>Primary Gate: <code>challenger_mae < champion_mae - min_mae_improvement</code> (where <code>min_mae_improvement = 0.0</code>).</em>  </li>
-<li><em>Secondary Guardrail: <code>challenger_rmse <= champion_rmse</code>.</em>  </li>
+<li><em>Primary Gate: <code>challenger_mae &lt; champion_mae - min_mae_improvement</code> (where <code>min_mae_improvement = 0.0</code>).</em>  </li>
+<li><em>Secondary Guardrail: <code>challenger_rmse &lt;= champion_rmse</code>.</em>  </li>
   <em>If the challenger passes both criteria, the gate status is set to <code>gate_passed: True</code>, generating a structured evaluation report (e.g., <code>reports/generated/champion_vs_challenger.json</code>). If it fails, the challenger remains staged in MLflow as <code>@challenger</code> without touching production serving."</em>
 <li><strong>Technical Depth:</strong>  </li>
   In our sandbox experiment, the incumbent champion <code>v2</code> had an MAE of <strong>9.04 min</strong> on shifted long-haul trips. The retrained challenger <code>v4</code> achieved an MAE of <strong>5.55 min</strong> (<strong>38.56% reduction</strong>), successfully passing the gate.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/lifecycle/workflow.py#L169-L260</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py#L169-L260), [<code>reports/generated/controlled_drift_retraining_report.json</code>](file:///d:/Projects/mlops-live/reports/generated/controlled_drift_retraining_report.json).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py#L169-L260" target="_blank"><code>src/mlops_live/lifecycle/workflow.py#L169-L260</code></a>, <code>reports/generated/controlled_drift_retraining_report.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why check RMSE if MAE has already improved?"</em></li>
 
 <hr/>
@@ -970,7 +982,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   4. <em>During our controlled experiment, we proved this by verifying SHA-256 checksums: <code>models/model.joblib</code> remained identical before and after retraining until explicit human approval was executed."</em>
 <li><strong>Technical Depth:</strong>  </li>
   <code>approve_and_promote_challenger()</code> in <code>src/mlops_live/lifecycle/workflow.py</code> executes atomic promotion only after verification.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/lifecycle/workflow.py#L125-L160</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py#L125-L160).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py#L125-L160" target="_blank"><code>src/mlops_live/lifecycle/workflow.py#L125-L160</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happens if promotion succeeds in MLflow but fails to write the local artifact file?"</em></li>
 
 <hr/>
@@ -986,12 +998,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   5. <em>Rollback Command: If a regression is discovered in production, running <code>scripts/manage_model.py --rollback-previous</code> automatically restores <code>@previous_champion</code> $\rightarrow$ <code>@champion</code> in MLflow and reverts local files from <code>.bak</code>."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Every promotion and rollback records an immutable event in the <code>model_lifecycle_audit</code> table in <code>predictions.db</code>, recording the <code>event_type</code>, <code>actor</code>, versions, and timestamp.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/lifecycle/workflow.py#L263-L415</code>](file:///d:/Projects/mlops-live/src/mlops_live/lifecycle/workflow.py#L263-L415).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/lifecycle/workflow.py#L263-L415" target="_blank"><code>src/mlops_live/lifecycle/workflow.py#L263-L415</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why require human approval (<code>--approved-by</code>) instead of 100% automated continuous deployment?"</em></li>
 
 <hr/>
 
-<h1>Section H — Testing, CI & Code Quality</h1>
+<h1 id="section-h--testing-ci--code-quality">Section H — Testing, CI & Code Quality</h1>
 
 <h3>Q36: Walk me through your test suite. What do the 79 automated tests validate?</h3>
 <li><strong>Difficulty:</strong> Intermediate</li>
@@ -1006,7 +1018,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><em>Streamlit & Web (<code>test_webapp.py</code>): Tests input validation schemas, model loading checksum integrity, asset sanitization, and runs headless UI tests via Streamlit's <code>AppTest</code>."</em></li>
 <li><strong>Technical Depth:</strong>  </li>
   Every test uses pytest's <code>tmp_path</code> fixture to create isolated SQLite databases and directories, guaranteeing that tests never mutate <code>mlflow.db</code> or root <code>predictions.db</code>.
-<li><strong>Project Evidence:</strong> [<code>tests/</code>](file:///d:/Projects/mlops-live/tests/).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/tree/main/tests/" target="_blank"><code>tests/</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How do you test Streamlit UI components headlessly in automated tests?"</em></li>
 
 <hr/>
@@ -1020,7 +1032,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Real HTTP load testing captures the full network stack: TCP socket handshakes, ASGI middleware, HTTP request parsing, JSON serialization, and server-side thread contention."</em>
 <li><strong>Technical Depth:</strong>  </li>
   The HTTP benchmark records client round-trip latency (<code>client_latency_ms</code>) and server-reported inference latency (<code>server_inference_latency_ms</code>) separately. It connects the child server to an isolated temporary SQLite database (<code>temp_predictions.db</code>), which is automatically cleaned up on exit.
-<li><strong>Project Evidence:</strong> [<code>scripts/load_test.py#L182-L310</code>](file:///d:/Projects/mlops-live/scripts/load_test.py#L182-L310), [<code>reports/generated/http_load_test_report.json</code>](file:///d:/Projects/mlops-live/reports/generated/http_load_test_report.json).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/scripts/load_test.py#L182-L310" target="_blank"><code>scripts/load_test.py#L182-L310</code></a>, <code>reports/generated/http_load_test_report.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why is average latency misleading when evaluating production ML microservices?"</em></li>
 
 <hr/>
@@ -1039,12 +1051,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>Our SLA gate required $P95 \le 500.0\text{ ms}$ with 0.0% error rate, which passed comfortably."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Notice the ~33 ms difference between server inference P50 (112.67 ms) and client round-trip P50 (145.99 ms). That delta represents network loopback overhead, JSON serialization, and HTTP header parsing.
-<li><strong>Project Evidence:</strong> [<code>reports/generated/http_load_test_report.json</code>](file:///d:/Projects/mlops-live/reports/generated/http_load_test_report.json).</li>
+<li><strong>Project Evidence:</strong> <code>reports/generated/http_load_test_report.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happened when you increased concurrency to 8 threads on a 4-thread laptop CPU?"</em></li>
 
 <hr/>
 
-<h1>Section I — Streamlit Interface & Deployment</h1>
+<h1 id="section-i--streamlit-interface--deployment">Section I — Streamlit Interface & Deployment</h1>
 
 <h3>Q39: How does the Streamlit web application integrate with your MLOps pipeline without duplicating code?</h3>
 <li><strong>Difficulty:</strong> Intermediate</li>
@@ -1054,36 +1066,37 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>In <code>tests/test_webapp.py</code>, we have an automated test <code>test_local_inference_matches_fastapi_predict</code> that directly asserts that local Streamlit inference produces bit-for-bit identical predictions to the FastAPI <code>/predict</code> endpoint on the same input payload."</em>
 <li><strong>Technical Depth:</strong>  </li>
   <code>demo_core.py</code> also checks the SHA-256 hash of the bundled <code>model.joblib</code> against <code>manifest.json</code> on startup. If an artifact was corrupted or tampered with, it refuses to load.
-<li><strong>Project Evidence:</strong> [<code>webapp/demo_core.py</code>](file:///d:/Projects/mlops-live/webapp/demo_core.py), [<code>tests/test_webapp.py#L145-L175</code>](file:///d:/Projects/mlops-live/tests/test_webapp.py#L145-L175).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/webapp/demo_core.py" target="_blank"><code>webapp/demo_core.py</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/tests/test_webapp.py#L145-L175" target="_blank"><code>tests/test_webapp.py#L145-L175</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why did you create a dual entrypoint with <code>streamlit_app.py</code> at the repository root?"</em></li>
 
 <hr/>
 
-<h3>Q40: What security and data privacy steps did you take when preparing the public Streamlit demo?</h3>
+<h3>Q40: How is the Streamlit demo deployed, and what security and data privacy steps did you take?</h3>
 <li><strong>Difficulty:</strong> Advanced</li>
 <li><strong>Model Answer:</strong>  </li>
-  <em>"Public web applications deployed to shared cloud environments (like Streamlit Community Cloud) present severe security and privacy risks if not isolated:</em>  
-  1. <em>Sanitization Script: <code>scripts/export_streamlit_assets.py</code> extracts verified model reports but strips all local machine paths (<code>C:\Users\DELL\...</code>), operating system PIDs, and internal SQLite URIs before writing to <code>webapp/assets/</code>.</em>  
+  <em>"The read-only Streamlit frontend is <strong>deployed and live</strong> on Streamlit Community Cloud at <a href="https://mlops-live.streamlit.app/" target="_blank">https://mlops-live.streamlit.app/</a> via the root <code>streamlit_app.py</code> delegator and lightweight <code>webapp/requirements.txt</code>, while the core FastAPI service, MLflow registry (<code>mlflow.db</code>), and SQLite operational store (<code>predictions.db</code>) remain strictly local.</em>  
+  <em>Because public web applications deployed to shared cloud environments present security and privacy risks if not isolated, I implemented five safeguards:</em>  
+  1. <em>Sanitization Script: <code>scripts/export_streamlit_assets.py</code> extracts verified model reports but strips all local machine paths, operating system PIDs, and internal SQLite URIs before writing to <code>webapp/assets/</code>.</em>  
   2. <em>Database Exclusion: Production databases (<code>mlflow.db</code>, <code>predictions.db</code>) are excluded via <code>.gitignore</code> and never committed to GitHub.</em>  
-  3. <em>Zero Writes: The public demo runs in read-only mode. Interactive predictions are computed in-memory and never written to disk or database.</em>  
-  4. <em>Error Masking: In <code>.streamlit/config.toml</code>, <code>showErrorDetails = 'none'</code> prevents internal Python stack traces from leaking to public visitors.</em>  
-  5. <em>Secrets Protection: <code>.streamlit/secrets.toml</code> is ignored by Git, with an example template <code>.streamlit/secrets.toml.example</code> provided."</em>
+  3. <em>Zero Writes: The public demo runs in read-only mode backed by the bundled champion model (<code>webapp/assets/model.joblib</code>). Interactive predictions are computed in-memory and never written to disk or database.</em>  
+  4. <em>Error Masking: In <code>.streamlit/config.toml</code>, <code>showErrorDetails = &#x27;none&#x27;</code> prevents internal Python stack traces from leaking to public visitors.</em>  
+  5. <em>Secrets Protection: <code>.streamlit/secrets.toml</code> is ignored by Git, with an example template <code>.streamlit/secrets.toml.example</code> provided for optionally pointing to a separately hosted <code>MLOPS_API_URL</code>.</em>"
 <li><strong>Technical Depth:</strong>  </li>
   Automated test <code>test_published_assets_contain_no_local_paths</code> in <code>tests/test_webapp.py</code> asserts that no strings containing <code>AppData</code>, <code>Users</code>, or <code>sqlite:///</code> exist in any published asset file.
-<li><strong>Project Evidence:</strong> [<code>scripts/export_streamlit_assets.py</code>](file:///d:/Projects/mlops-live/scripts/export_streamlit_assets.py), [<code>.streamlit/config.toml</code>](file:///d:/Projects/mlops-live/.streamlit/config.toml), [<code>tests/test_webapp.py#L268-L274</code>](file:///d:/Projects/mlops-live/tests/test_webapp.py#L268-L274).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/scripts/export_streamlit_assets.py" target="_blank"><code>scripts/export_streamlit_assets.py</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/.streamlit/config.toml" target="_blank"><code>.streamlit/config.toml</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/tests/test_webapp.py#L268-L274" target="_blank"><code>tests/test_webapp.py#L268-L274</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you connect the Streamlit frontend to a live remote FastAPI service?"</em></li>
 
 
-<h1>Section J — Security, Reliability & Production Readiness</h1>
+<h1 id="section-j--security-reliability--production-readiness">Section J — Security, Reliability & Production Readiness</h1>
 
 <h3>Q41: How do you prevent SQL Injection in your database layer?</h3>
 <li><strong>Difficulty:</strong> Beginner</li>
 <li><strong>Model Answer:</strong>  </li>
   *"We prevent SQL injection by using SQLAlchemy Core and ORM with parameterized queries.  
-  In <code>src/mlops_live/serving/database.py</code>, all queries use SQLAlchemy expressions (e.g., <code>select(PredictionRecord).where(PredictionRecord.request_id == request_id)</code>) or parameterized statements. We never concatenate strings into raw SQL (<code>f'SELECT <em> FROM predictions WHERE id = {user_input}'</code>). SQLAlchemy automatically binds parameters and escapes values before sending them to the database driver."</em>
+  In <code>src/mlops_live/serving/database.py</code>, all queries use SQLAlchemy expressions (e.g., <code>select(PredictionRecord).where(PredictionRecord.request_id == request_id)</code>) or parameterized statements. We never concatenate strings into raw SQL (<code>f&#x27;SELECT * FROM predictions WHERE id = {user_input}&#x27;</code>). SQLAlchemy automatically binds parameters and escapes values before sending them to the database driver."*
 <li><strong>Technical Depth:</strong>  </li>
   Furthermore, <code>request_id</code> values passed into <code>log_prediction_feedback()</code> are validated by Pydantic's <code>TripFeedbackRequest(request_id=Field(..., min_length=1))</code> before reaching the ORM layer.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/database.py#L175-L185</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L175-L185).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L175-L185" target="_blank"><code>src/mlops_live/serving/database.py#L175-L185</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What is the difference between SQLAlchemy Core and SQLAlchemy ORM in terms of performance?"</em></li>
 
 <hr/>
@@ -1091,14 +1104,14 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <h3>Q42: What are the security risks of deserializing Python pickles and joblib files?</h3>
 <li><strong>Difficulty:</strong> Advanced</li>
 <li><strong>Model Answer:</strong>  </li>
-  *"Python's <code>pickle</code> and <code>joblib</code> libraries are not secure against malicious data. Deserializing an untrusted pickle file allows arbitrary code execution via the <code>__reduce__</code> method, which can execute system commands (<code>os.system('curl ...')</code>) as soon as <code>joblib.load()</code> is invoked!  
+  *"Python's <code>pickle</code> and <code>joblib</code> libraries are not secure against malicious data. Deserializing an untrusted pickle file allows arbitrary code execution via the <code>__reduce__</code> method, which can execute system commands (<code>os.system(&#x27;curl ...&#x27;)</code>) as soon as <code>joblib.load()</code> is invoked!  
   To mitigate this risk in our platform:*  
   1. <em>Immutable Lineage: Model artifacts are produced strictly within our controlled MLflow pipeline and signed via SHA-256 digests recorded in <code>manifest.json</code>.</em>  
   2. <em>Integrity Verification: <code>load_bundled_model()</code> computes the SHA-256 hash of <code>model.joblib</code> and compares it against <code>manifest.json</code> before loading.</em>  
   3. <em>Production Best Practice: For an enterprise cloud deployment, models should be saved in safer, standard formats like <strong>ONNX</strong> or <strong>Triton/TorchScript</strong>, or deserialized within an isolated, unprivileged sandboxed process."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Test <code>test_tampered_model_fails_integrity_check</code> in <code>tests/test_webapp.py</code> simulates an attacker appending bytes to <code>model.joblib</code> and confirms that the loader raises a <code>DemoModelError</code> integrity exception.
-<li><strong>Project Evidence:</strong> [<code>webapp/demo_core.py#L145-L180</code>](file:///d:/Projects/mlops-live/webapp/demo_core.py#L145-L180), [<code>tests/test_webapp.py#L119-L125</code>](file:///d:/Projects/mlops-live/tests/test_webapp.py#L119-L125).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/webapp/demo_core.py#L145-L180" target="_blank"><code>webapp/demo_core.py#L145-L180</code></a>, <a href="https://github.com/najahaja/mlops-live/blob/main/tests/test_webapp.py#L119-L125" target="_blank"><code>tests/test_webapp.py#L119-L125</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why not use ONNX instead of joblib for scikit-learn models?"</em></li>
 
 <hr/>
@@ -1107,16 +1120,16 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
 <li><strong>Difficulty:</strong> Intermediate</li>
 <li><strong>Model Answer:</strong>  </li>
   *"The FastAPI service serves an administrative HTML dashboard at <code>/dashboard</code> displaying recent predictions, drift reports, and audit logs.  
-  If a malicious user submits a crafted payload containing <code><script>alert('xss')</script></code> in a text field (like the <code>actor</code>, <code>notes</code>, or <code>model_name</code>), an unsanitized dashboard would execute that JavaScript in the administrator's browser.  
-  In <code>src/mlops_live/serving/dashboard.py</code>, <code>render_dashboard_html()</code> passes every dynamic string through Python's <code>html.escape(str(val), quote=True)</code> before inserting it into the HTML table templates. Double quotes, ampersands, and angle brackets are converted to safe HTML entities (<code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code>)."*
+  If a malicious user submits a crafted payload containing <code>&lt;script&gt;alert(&#x27;xss&#x27;)&lt;/script&gt;</code> in a text field (like the <code>actor</code>, <code>notes</code>, or <code>model_name</code>), an unsanitized dashboard would execute that JavaScript in the administrator's browser.  
+  In <code>src/mlops_live/serving/dashboard.py</code>, <code>render_dashboard_html()</code> passes every dynamic string through Python's <code>html.escape(str(val), quote=True)</code> before inserting it into the HTML table templates. Double quotes, ampersands, and angle brackets are converted to safe HTML entities (<code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code>)."*
 <li><strong>Technical Depth:</strong>  </li>
   We also provide <code>GET /api/dashboard-summary</code>, which returns raw unescaped data in JSON format for automated machine consumers, keeping rendering concerns isolated to the HTML endpoint.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/dashboard.py#L82-L135</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/dashboard.py#L82-L135).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/dashboard.py#L82-L135" target="_blank"><code>src/mlops_live/serving/dashboard.py#L82-L135</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"Why is Content Security Policy (CSP) header also recommended in addition to HTML escaping?"</em></li>
 
 <hr/>
 
-<h1>Section K — Difficult Interviewer Challenges</h1>
+<h1 id="section-k--difficult-interviewer-challenges">Section K — Difficult Interviewer Challenges</h1>
 
 <h3>Q44: Why should we hire you over someone who has 2 years of production cloud experience?</h3>
 <li><strong>Difficulty:</strong> Advanced (Behavioral / Technical)</li>
@@ -1144,7 +1157,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   Every CLI is simply an entrypoint into a modular, packaged Python library (<code>src/mlops_live/</code>) backed by 79 automated unit and integration tests."*
 <li><strong>Technical Depth:</strong>  </li>
   Points to the codebase structure: <code>scripts/</code> contains thin CLI wrappers; the actual business logic, ORM models, and algorithms reside in the installable package <code>src/mlops_live/</code>.
-<li><strong>Project Evidence:</strong> [<code>pyproject.toml</code>](file:///d:/Projects/mlops-live/pyproject.toml), [<code>src/mlops_live/</code>](file:///d:/Projects/mlops-live/src/mlops_live/).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/pyproject.toml" target="_blank"><code>pyproject.toml</code></a>, <a href="https://github.com/najahaja/mlops-live/tree/main/src/mlops_live/" target="_blank"><code>src/mlops_live/</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you package this into a Docker container?"</em></li>
 
 <hr/>
@@ -1158,7 +1171,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   3. <em>Decoupled ORM: By writing all database logic using <strong>SQLAlchemy ORM</strong>, migrating from SQLite to managed PostgreSQL in production requires changing literally one environment variable: <code>DATABASE_URL = postgresql+psycopg2://user:pass@host:5432/dbname</code>. The tables, indexes, and queries remain 100% identical."</em>
 <li><strong>Technical Depth:</strong>  </li>
   I openly acknowledge the concurrency limitation: SQLite locks the database file on writes, making it unsuitable for high-throughput multi-user production.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/database.py#L110-L125</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L110-L125).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L110-L125" target="_blank"><code>src/mlops_live/serving/database.py#L110-L125</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you handle database schema migrations when moving to PostgreSQL?"</em></li>
 
 <hr/>
@@ -1188,12 +1201,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   <em>I do not claim the 38.6% drift improvement was a natural production event; it was a rigorous, leakage-free integration test of our retraining and governance logic."</em>
 <li><strong>Technical Depth:</strong>  </li>
   Demonstrates unshakeable intellectual honesty. Claiming a simulation is real-world business impact is an immediate red flag in senior interviews.
-<li><strong>Project Evidence:</strong> [<code>reports/generated/controlled_drift_retraining_report.json</code>](file:///d:/Projects/mlops-live/reports/generated/controlled_drift_retraining_report.json), [<code>reports/generated/feb_2024_out_of_time_evaluation.json</code>](file:///d:/Projects/mlops-live/reports/generated/feb_2024_out_of_time_evaluation.json).</li>
+<li><strong>Project Evidence:</strong> <code>reports/generated/controlled_drift_retraining_report.json</code>, <code>reports/generated/feb_2024_out_of_time_evaluation.json</code>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you construct an A/B test in production to evaluate a retrained model against live traffic?"</em></li>
 
 <hr/>
 
-<h1>Section L — Live Coding & Debugging Scenarios</h1>
+<h1 id="section-l--live-coding--debugging-scenarios">Section L — Live Coding & Debugging Scenarios</h1>
 
 <h3>Q49: Live Coding: Write a clean function to calculate Population Stability Index (PSI) in Python.</h3>
 <li><strong>Difficulty:</strong> Advanced</li>
@@ -1227,7 +1240,7 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
       return float(psi_value)</code></pre>
 <li><strong>Technical Depth:</strong>  </li>
   Explain the necessity of <code>epsilon = 1e-6</code>: if a bin has 0 samples in <code>current</code>, <code>cur_pct / ref_pct</code> becomes 0, and <code>np.log(0)</code> yields <code>-inf</code>. Epsilon smoothing ensures numerical stability.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/monitoring/drift.py#L32-L73</code>](file:///d:/Projects/mlops-live/src/mlops_live/monitoring/drift.py#L32-L73).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/monitoring/drift.py#L32-L73" target="_blank"><code>src/mlops_live/monitoring/drift.py#L32-L73</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"What happens if all values in <code>reference</code> are identical?"</em></li>
 
 <hr/>
@@ -1249,12 +1262,12 @@ If interviewing for specialized Senior/Lead roles, research these ahead of time:
   GROUP BY p.model_name, p.model_version;</code></pre>
 <li><strong>Technical Depth:</strong>  </li>
   Explain why an <code>INNER JOIN</code> is used: only predictions with matching feedback are evaluated. Grouping by <code>model_name</code> and <code>model_version</code> allows direct comparison of realized performance across different champion model versions in production.
-<li><strong>Project Evidence:</strong> [<code>src/mlops_live/serving/database.py#L219-L263</code>](file:///d:/Projects/mlops-live/src/mlops_live/serving/database.py#L219-L263).</li>
+<li><strong>Project Evidence:</strong> <a href="https://github.com/najahaja/mlops-live/blob/main/src/mlops_live/serving/database.py#L219-L263" target="_blank"><code>src/mlops_live/serving/database.py#L219-L263</code></a>.</li>
 <li><strong>Likely Follow-Up:</strong> <em>"How would you optimize this query if <code>prediction_logs</code> contained 50 million rows?"</em></li>
 
 <hr/>
 
-<h1>Section M — System Design & Future Production Evolution</h1>
+<h1 id="section-m--system-design--future-production-evolution">Section M — System Design & Future Production Evolution</h1>
 
 <h3>Q51: How would you architect ML-Ops-Live for enterprise cloud scale (10,000 req/s)?</h3>
 <li><strong>Difficulty:</strong> Expert</li>

@@ -14,10 +14,10 @@
 | **HTTP Load Testing (24.7 req/s, P95 292 ms)** | **Yes** | Verified on local Windows machine via loopback TCP in `http_load_test_report.json`. |
 | **Drift-Triggered Retraining & Governance** | **Yes** | Verified in an isolated sandbox in `controlled_drift_retraining_report.json`. |
 | **Automated Test Suite (79 passed)** | **Yes** | Verified on Windows 11 (`pytest -q` exited code 0). |
-| **Cloud Deployment on Streamlit Community Cloud** | **Prepared, Pending Live Deployment** | Code, entrypoints (`streamlit_app.py`), and dependencies (`webapp/requirements.txt`) are prepared and pushed to GitHub; live URL activation requires logging into `share.streamlit.io`. |
-| **Docker / Kubernetes Deployment** | **No** | **Do not claim containerization.** The project was intentionally developed local-first on Windows without Docker or Kubernetes. |
-| **Production Cloud Database (PostgreSQL)** | **No** | Local SQLite (`mlflow.db`, `predictions.db`) is used. |
-| **Live Production Traffic / Real Users** | **No** | Predictions are generated via test clients and local benchmarks, not public consumer traffic. |
+| **Cloud Deployment on Streamlit Community Cloud** | **Yes (Deployed & Live)** | Live at [https://mlops-live.streamlit.app/](https://mlops-live.streamlit.app/) via root entrypoint `streamlit_app.py` and `webapp/requirements.txt` (Python 3.11). Read-only public UI backed by the bundled champion model; core FastAPI, MLflow (`mlflow.db`), and SQLite (`predictions.db`) remain local. |
+| **Docker / Kubernetes Deployment** | **No** | **Do not claim containerization.** The core FastAPI/MLflow stack was intentionally developed local-first on Windows without Docker or Kubernetes. |
+| **Production Cloud Database (PostgreSQL)** | **No** | Local SQLite (`mlflow.db`, `predictions.db`) is used for the core backend and registry; the public Streamlit UI runs read-only without database writes. |
+| **Live Production Traffic / Real Users** | **No** | While the Streamlit demo is publicly accessible, FastAPI API predictions are generated via test clients and local benchmarks rather than live production ride-hailing traffic. |
 
 ---
 

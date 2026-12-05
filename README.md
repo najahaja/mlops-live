@@ -5,7 +5,7 @@
 A production-style, local-first MLOps platform built around a real public dataset:
 **NYC TLC Green Taxi trip records**, used to predict **trip duration (`duration_minutes`)** at ride-request time.
 
-> **Current Status:** **Complete & Fully Verified** on Windows 11 / Python 3.11.9 (`79 passed` automated tests, `ruff check` and `ruff format --check` clean). Includes production MLflow registry, FastAPI serving, drift monitoring, automated retraining governance, holdout evaluation, load testing, and interactive Streamlit web application.
+> **Current Status:** **Complete & Fully Verified** on Windows 11 / Python 3.11.9 (`79 passed` automated tests, `ruff check` and `ruff format --check` clean). Includes production MLflow registry, FastAPI serving, drift monitoring, automated retraining governance, holdout evaluation, load testing, and a live interactive Streamlit web application ([mlops-live.streamlit.app](https://mlops-live.streamlit.app/)).
 
 ---
 
@@ -54,7 +54,7 @@ flowchart TD
 | **Retraining, Human Approval Gate & Rollback** | Complete (`src/mlops_live/lifecycle/workflow.py`, `scripts/retrain_and_evaluate.py`, `scripts/manage_model.py`) | **Locally verified** via end-to-end automated tests and a 5-step isolated sandbox experiment on real NYC Green Taxi data (`reports/generated/controlled_drift_retraining_report.json`). |
 | **Isolated Holdout & Multi-Month Out-of-Time Evaluation** | Complete (`scripts/evaluate_holdout.py`) | **Locally verified** on untouched Jan 2024 `data/processed/test.parquet` (`7,880` rows) and full-month Feb 2024 `data/raw/green_tripdata_2024-02.parquet` (`49,660` cleaned rows, `reports/generated/feb_2024_out_of_time_evaluation.json`). |
 | **Concurrent Load & Latency Testing** | Complete (`scripts/load_test.py`: `--mode in_process` and `--mode http` / `--spawn-server`) | **Locally verified** in both in-process `TestClient` mode (`reports/generated/load_test_report.json`) and live localhost TCP HTTP Uvicorn mode (`reports/generated/http_load_test_report.json`). |
-| **Interactive Streamlit Web Dashboard** | Complete (`streamlit_app.py`, `webapp/`) | **Locally verified & cloud ready** with interactive predictions, model comparisons, drift reports, and architecture diagrams. |
+| **Interactive Streamlit Web Dashboard** | Complete (`streamlit_app.py`, `webapp/`) | **Deployed & live on Streamlit Community Cloud** ([mlops-live.streamlit.app](https://mlops-live.streamlit.app/)) with interactive predictions, model comparisons, drift reports, and architecture diagrams (read-only public demo backed by the bundled champion model; FastAPI, MLflow, and SQLite remain local). |
 | **GitHub Actions CI Workflow** | Complete (`.github/workflows/ci.yml`) | **Verified locally & on GitHub Actions** (`pip check`, `ruff check`, `ruff format --check`, and `pytest` passing on `origin/main`). |
 
 ---
@@ -170,14 +170,14 @@ Evaluated the January 2024 `@champion` (`v2`, `hist_gbdt_candidate`) and `@chall
 
 ## Public Streamlit Demo (`webapp/`)
 
-A read-only, recruiter-friendly Streamlit interface lives in [`webapp/streamlit_app.py`](webapp/streamlit_app.py). It has five tabs: Overview, Predict, Model performance, Monitoring & drift, and MLOps lifecycle.
+A read-only, recruiter-friendly Streamlit interface is **deployed and live** at [https://mlops-live.streamlit.app/](https://mlops-live.streamlit.app/) (source in [`webapp/streamlit_app.py`](webapp/streamlit_app.py), root entrypoint [`streamlit_app.py`](streamlit_app.py)). It has five tabs: **System Overview**, **Interactive Prediction**, **Model Performance**, **Drift Monitoring**, and **MLOps Lifecycle**.
 
 **Deployment architecture (Streamlit Community Cloud):**
 - Community Cloud cannot reach the local MLflow registry (`mlflow.db`, `mlruns/`) or the operational store (`predictions.db`). Those files stay local and are **not** published.
 - [`scripts/export_streamlit_assets.py`](scripts/export_streamlit_assets.py) copies the current `@champion` fallback artifact (`models/model.joblib`, 1.4 MB) plus the verified evaluation reports into `webapp/assets/`. It strips local paths, PIDs and run IDs, records a SHA-256 manifest, and re-verifies holdout MAE (`2.749788`). Source files are only read.
 - The app loads the bundled model (with a checksum check), validates inputs using the same `TripPredictionRequest` Pydantic schema as FastAPI `POST /predict`, and mirrors its inference logic. Parity with the FastAPI endpoint is tested in `tests/test_webapp.py`.
 - **Optional:** if a FastAPI service is hosted separately, set the `MLOPS_API_URL` secret. The app then calls `{MLOPS_API_URL}/predict` and falls back to the bundled model if that service is unavailable.
-- `webapp/requirements.txt` is a lightweight dependency set (no MLflow, FastAPI or SQLAlchemy) that Community Cloud picks up from the entrypoint's directory.
+- `webapp/requirements.txt` is a lightweight dependency set (no MLflow, FastAPI or SQLAlchemy) that Community Cloud picks up for the deployed app.
 
 **Read-only / not available in the public app:** retraining, promotion, approval and rollback (CLI-only, require local registry access); prediction logs and delayed-feedback metrics (local SQLite, not published); predictions made in the demo are not logged.
 
@@ -189,13 +189,13 @@ A read-only, recruiter-friendly Streamlit interface lives in [`webapp/streamlit_
 .\.venv\Scripts\python.exe -m streamlit run webapp\streamlit_app.py
 ```
 
-**Deploy to Streamlit Community Cloud:** go to share.streamlit.io → **Create app** → *Deploy a public app from GitHub* and enter: Repository `najahaja/mlops-live`, Branch `main`, Main file path `streamlit_app.py` (or `webapp/streamlit_app.py`). Under **Advanced settings**, select **Python 3.11** (required for the pinned `pandas==3.1.0` / `scikit-learn==1.9.1` model pickle). Secrets are optional (see `.streamlit/secrets.toml.example`).
+**Live Deployment Configuration:** Deployed on Streamlit Community Cloud from `najahaja/mlops-live` (`main` branch, root entrypoint `streamlit_app.py`, Python 3.11 for the pinned `pandas==3.1.0` / `scikit-learn==1.9.1` model pickle). Secrets are optional (see `.streamlit/secrets.toml.example`).
 
 ---
 
 ## Reproducible Windows PowerShell Runbook
 
-All commands below use the existing virtual environment (`.\.venv\Scripts\python.exe`) from `D:\Projects\mlops-live`.
+All commands below use the existing virtual environment (`.\.venv\Scripts\python.exe`) from the repository root.
 
 ### 1. Environment Setup
 ```powershell

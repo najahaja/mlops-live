@@ -6,12 +6,15 @@ The repository's Streamlit demo is deployed. The older status **“Prepared, Pen
 
 ## Interview-materials follow-up
 
-Update these sources, then regenerate the HTML and PDF from the corrected sources:
+All follow-up items below have been updated and regenerated from the corrected sources:
 
-- `interview_prep/ML_Ops_Live_Interview_Unknowns.md` — verification matrix currently says pending and describes activation as not yet done.
-- `interview_prep/ML_Ops_Live_Interview_Guide.html` — generated guide contains the same stale matrix.
-- `interview_prep/ML-Ops-Live — Technical Interview Preparation Guide.pdf` — exported PDF snapshot also needs regeneration.
-- `README.md` — calls the Streamlit app “cloud ready” and still gives initial deployment instructions; change this to deployed and link to the live app.
+- [x] `interview_prep/ML_Ops_Live_Interview_Unknowns.md` — verification matrix updated to **Yes (Deployed & Live)** with the live URL and local core-stack distinction.
+- [x] `interview_prep/ML_Ops_Live_Interview_Cheat_Sheet.md` — updated with Sri Lanka/UAE/Saudi market target and live Streamlit deployment status/URL.
+- [x] `interview_prep/ML_Ops_Live_Interview_QA.md` — updated Q7, Q40, target markets, and project evidence links with the live Streamlit deployment status and local core-stack distinction.
+- [x] `interview_prep/build_html_guide.py` — updated header metadata, title, and markdown link rendering.
+- [x] `interview_prep/ML_Ops_Live_Interview_Guide.html` — regenerated from the updated markdown sources.
+- [x] `interview_prep/ML-Ops-Live — Technical Interview Preparation Guide.pdf` — regenerated from the updated HTML guide.
+- [x] `README.md` — updated status matrix and Public Streamlit Demo section to deployed & live with `https://mlops-live.streamlit.app/`.
 
 ## Keep these limitations distinct
 

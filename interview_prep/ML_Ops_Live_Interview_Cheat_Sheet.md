@@ -2,7 +2,7 @@
 
 > **Project Name:** ML-Ops-Live — NYC Taxi Trip-Duration Prediction & MLOps Platform  
 > **Target Roles:** AI Engineer, Machine Learning Engineer, MLOps Engineer, Applied AI Engineer, Backend Engineer, Software Engineer  
-> **Market Target:** UAE & Saudi Arabia Technology Ecosystems (Enterprise, Tech Scale-ups, Government AI Initiatives)
+> **Market Target:** Sri Lanka, UAE & Saudi Arabia Technology Ecosystems (Enterprise, Tech Scale-ups, Government AI Initiatives)
 
 ---
 
@@ -63,7 +63,7 @@ Memorize these exact figures before any interview. Every metric below is backed 
 - **Automated Test Count:** **79 passing tests** (in ~110 seconds via `pytest -q`).
 - **Code Linter / Formatter:** `ruff check .` (0 errors), `ruff format --check .` (46 files formatted).
 - **Environment:** Python 3.11.9 on Windows 11, pinned via `requirements.txt` / `requirements-dev.txt` / `requirements-lock.txt`.
-- **Streamlit Web UI:** `streamlit_app.py` (root delegator) & `webapp/streamlit_app.py` with 5 interactive tabs.
+- **Streamlit Web UI:** `streamlit_app.py` (root delegator) & `webapp/streamlit_app.py` with 5 interactive tabs (`System Overview`, `Interactive Prediction`, `Model Performance`, `Drift Monitoring`, `MLOps Lifecycle`) — **Deployed & live** on Streamlit Community Cloud: [https://mlops-live.streamlit.app/](https://mlops-live.streamlit.app/)
 
 ---
 
@@ -126,8 +126,9 @@ Memorize these exact figures before any interview. Every metric below is backed 
                             v
         +-------------------+---------------------+
         |     Interactive Streamlit UI            |
+        |  https://mlops-live.streamlit.app/      |
         |  streamlit_app.py & webapp/             |
-        |  Read-only demo for recruiters/users    |
+        |  Live read-only demo (bundled model)    |
         +-----------------------------------------+
 ```
 
